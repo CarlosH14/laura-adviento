@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>De Navidad a Año Nuevo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d3528;--deep:#082219;--ink:#fbf7ef;--soft:#cfe3d8;--red:#d0213a;--red2:#a3162b;--snow:#ffffff;--pine:#1f6b4c;--gold:#f2c14e}
+:root[data-theme=light]{color-scheme:dark}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+header{position:relative;background:linear-gradient(180deg,#06190f 0%,#0d3528 100%);overflow:hidden;padding:clamp(28px,5vw,56px) max(5vw,16px) 0}
+h1{font:400 clamp(34px,7vw,52px)/1.05 "Young Serif",Georgia,serif;margin:0 0 10px;color:var(--snow)}
+.sub{margin:0;color:var(--soft);font-size:17px;max-width:38em}
+.para{font-weight:800;color:var(--gold)}
+.scene{display:block;width:100%;height:auto;margin-top:18px}
+.snow{position:absolute;inset:0;pointer-events:none}
+.snow i{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.8;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(105vh) translateX(30px)}}
+@media (prefers-reduced-motion:reduce){.snow i{animation:none;display:none}.box{transition:none!important}}
+main{padding:20px max(5vw,16px) 48px;max-width:1240px;margin:0 auto}
+.count{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline;margin:0 0 18px;color:var(--soft)}
+.count b{font:400 40px/1 "Young Serif",Georgia,serif;color:var(--snow)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,130px),1fr));gap:14px}
+.box{position:relative;aspect-ratio:1;border:0;border-radius:14px;cursor:pointer;font:inherit;color:var(--snow);display:flex;align-items:center;justify-content:center;transition:transform .2s;box-shadow:0 6px 0 rgba(0,0,0,.25)}
+.box:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.box.c0{background:var(--red)}.box.c1{background:#f4efe4;color:#0d3528}.box.c2{background:var(--pine)}
+.box::before{content:"";position:absolute;left:44%;width:12%;top:0;bottom:0;background:rgba(255,255,255,.28)}
+.box.c1::before{background:rgba(208,33,58,.55)}
+.box::after{content:"";position:absolute;top:44%;height:12%;left:0;right:0;background:rgba(255,255,255,.28)}
+.box.c1::after{background:rgba(208,33,58,.55)}
+.num{position:relative;z-index:1;font:400 clamp(30px,6vw,44px)/1 "Young Serif",Georgia,serif;background:inherit;padding:6px 10px;border-radius:10px}
+.box .mes{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:13px;font-weight:800;z-index:1}
+.box.locked{filter:saturate(.35) brightness(.7);cursor:default}
+.box.locked .mes::before{content:"Se abre el "}
+.box.open{background:#0a2a1f;box-shadow:inset 0 0 0 2px var(--gold);color:var(--gold)}
+.box.open::before,.box.open::after{display:none}
+.box.open .num{background:none}
+.box.today:not(.open){animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.05)}}
+@media (prefers-reduced-motion:reduce){.box.today:not(.open){animation:none}}
+.note{margin:22px 0 0;font-size:14px;color:var(--soft)}
+.draft{background:var(--gold);color:#1b1404;padding:10px max(5vw,16px);font-size:14px;font-weight:600;text-align:center}
+.draft[hidden]{display:none}
+dialog{border:0;border-radius:18px;padding:0;max-width:min(92vw,460px);width:100%;background:#fbf7ef;color:#16241d;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+dialog::backdrop{background:rgba(3,14,10,.72)}
+.card{padding:26px 24px 22px}
+.tag{display:inline-block;background:var(--red);color:#fff;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:800}
+.card h2{font:400 30px/1.1 "Young Serif",Georgia,serif;margin:12px 0 8px;color:#0d3528}
+.card p{margin:0 0 12px;font-size:17px}
+.pic{aspect-ratio:4/3;border-radius:12px;background:#dfe9e2;display:flex;align-items:center;justify-content:center;color:#4d6b5c;font-size:14px;margin:0 0 12px;overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:cover}
+.link{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;background:#0d3528;color:#fff;font-weight:800;text-decoration:none;margin-bottom:12px}
+.close{width:100%;min-height:48px;border:0;border-radius:12px;background:var(--red);color:#fff;font:800 16px Nunito,sans-serif;cursor:pointer}
+.close:focus-visible,.link:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.firma{font:400 20px/1.2 "Young Serif",Georgia,serif;color:#a3162b;text-align:right}
+.song{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;background:#e6efe9;border-radius:12px;padding:12px 14px;margin:0 0 14px}
+.sl{width:100%;font-size:13px;font-weight:800;color:#4d6b5c}
+.sn{flex:1 1 12em;font-weight:800;color:#0d3528}
+.song audio{width:100%}
+dialog{max-height:90vh;overflow:auto}
+</style>
+</head>
+<body>
+<div class="draft" id="draft">Vista previa: todas las casillas se pueden abrir.</div>
+<header>
+  <div class="snow" id="snow" aria-hidden="true"></div>
+  <h1 id="titulo">De Navidad a Año Nuevo</h1>
+  <p class="sub"><span class="para" id="para">Para Laura</span>, una sorpresa cada día hasta Año Nuevo. Cada casilla se abre cuando llega su fecha.</p>
+  <svg class="scene" viewBox="0 0 1200 220" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Paisaje nevado de noche con pinos y una casita iluminada">
+    <defs>
+      <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d7e6ef"/></linearGradient>
+    </defs>
+    <circle cx="1040" cy="50" r="30" fill="#fbf3d5"/>
+    <circle cx="1052" cy="44" r="28" fill="#0a2a1e"/>
+    <g fill="#174d39">
+      <path d="M60 170 L110 60 L160 170Z"/><path d="M180 175 L220 85 L260 175Z"/>
+      <path d="M880 175 L930 70 L980 175Z"/><path d="M990 178 L1030 95 L1070 178Z"/>
+    </g>
+    <g fill="#1f6b4c">
+      <path d="M260 190 L320 50 L380 190Z"/><path d="M1080 190 L1130 80 L1180 190Z"/>
+    </g>
+    <g fill="#ffffff" opacity=".9">
+      <path d="M298 100 L320 50 L342 100 Q320 90 298 100Z"/><path d="M1108 128 L1130 80 L1152 128 Q1130 118 1108 128Z"/>
+    </g>
+    <g>
+      <rect x="560" y="120" width="130" height="80" fill="#a3162b"/>
+      <path d="M545 124 L625 70 L705 124Z" fill="#ffffff"/>
+      <rect x="590" y="140" width="26" height="26" fill="#f2c14e"/>
+      <rect x="636" y="150" width="28" height="50" fill="#5a0d18"/>
+      <rect x="660" y="80" width="16" height="30" fill="#5a0d18"/>
+    </g>
+    <path d="M0 190 Q300 150 600 192 T1200 182 V220 H0Z" fill="url(#hill)"/>
+  </svg>
+</header>
+<main>
+  <p class="count" id="count"></p>
+  <div class="grid" id="grid"></div>
+  <p class="note" id="note"></p>
+</main>
+<dialog id="dlg" aria-labelledby="dt">
+  <div class="card">
+    <span class="tag" id="dtag"></span>
+    <h2 id="dt"></h2>
+    <div id="dbody"></div>
+    <button class="close" id="dclose" type="button">Cerrar</button>
+  </div>
+</dialog>
+<dialog id="wait" aria-labelledby="wt">
+  <div class="card">
+    <h2 id="wt">Todavía no</h2>
+    <p id="wtext"></p>
+    <button class="close" id="wclose" type="button">Entendido</button>
+  </div>
+</dialog>
+<script>
+{
+// ===== Lo que Carlos cambia =====
+const CONFIG = {
+  para: "Para Laura",         // nombre de quien lo recibe
+  firma: "Carlos",            // cómo firmas cada mensaje
+  inicio: "2026-12-18",       // primer día que se abre (año-mes-día)
+  borrador: false             // true: todas las casillas se pueden abrir (para revisar)
+};
+// Archivos: fotos/adviento-1.jpg ... fotos/adviento-15.jpg y canciones/cancion-1.mp3 ... canciones/cancion-15.mp3
+// Un día por fecha, en orden desde "inicio" (18 dic a 1 ene).
+const DIAS = [
+  {titulo:"Empieza la cuenta", texto:"Laura, desde hoy hasta Año Nuevo vas a tener una casilla por día. Cada una trae una foto nuestra, una canción y algo que quiero decirte. Solo una por día, nada de hacer trampa."},
+  {titulo:"Este año", texto:"Este año empezó contigo y se nota en todo. Hay días en que ya no recuerdo cómo eran las cosas antes de ti, y la verdad no me hace falta recordarlo."},
+  {titulo:"Lo que me gusta de ti", texto:"Me gusta cómo te ríes, cómo te emocionas con los planes pequeños y cómo haces que un día normal se sienta especial. Podría seguir, pero todavía me quedan casillas."},
+  {titulo:"Nuestros planes", texto:"Desde el mapa de restaurantes hasta los planes que todavía no hemos hecho, me encanta tener con quién inventarme cosas. Tú eres mi mejor plan."},
+  {titulo:"Un vale para ti", texto:"Hoy te regalo un vale por un desayuno hecho por mí, el día que tú quieras. Sin quejas y con todo lo que te guste."},
+  {titulo:"Gracias", texto:"Gracias por tu paciencia, por escucharme cuando hablo de código más de la cuenta y por estar en los días buenos y en los no tan buenos."},
+  {titulo:"Feliz Nochebuena", texto:"Nuestra primera Nochebuena juntos. Donde sea que la pasemos, quiero que sepas que eres de lo mejor que me trajo este año."},
+  {titulo:"Feliz Navidad", texto:"Feliz Navidad, mi amor. Mi regalo favorito de este año no cabe debajo del árbol, porque eres tú."},
+  {titulo:"Sin fecha especial", texto:"Ya pasó la Navidad, pero las casillas siguen. Hoy solo quiero recordarte que te quiero, sin ninguna fecha especial de por medio."},
+  {titulo:"Un reto", texto:"Escribe tres cosas que quieres que hagamos juntos en 2027. Yo ya tengo las mías, y las comparamos la próxima vez que nos veamos."},
+  {titulo:"Algo que admiro", texto:"Admiro cómo sales adelante con todo lo que te propones. Me inspiras más de lo que te imaginas."},
+  {titulo:"Un plan sorpresa", texto:"Vale por un plan sorpresa: un día de estos te recojo y no te digo a dónde vamos. Solo tienes que decir que sí."},
+  {titulo:"Casi termina el año", texto:"Si tuviera que escoger un solo momento de este año, no podría. Por eso puse quince fotos, y aun así me quedaron muchas por fuera."},
+  {titulo:"Último día del año", texto:"Se termina el año en que empezamos. Gracias por cada día de 2026. Esta noche, cuando suenen las doce, voy a estar pensando en ti."},
+  {titulo:"Feliz Año Nuevo", texto:"Empieza 2027, y en 17 días cumplimos un año juntos. Este calendario se acaba hoy, pero lo nuestro apenas está empezando. Te quiero."}
+];
+// ================================
+
+const MESES = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const preview = CONFIG.borrador || location.hash === "#vista-previa";
+
+const [y, m, d] = CONFIG.inicio.split("-").map(Number);
+const dayOf = i => new Date(y, m - 1, d + i);
+const hoy = new Date(); hoy.setHours(0,0,0,0);
+const key = "adviento-abiertas-" + CONFIG.inicio;
+let abiertas = [];
+try { abiertas = JSON.parse(localStorage.getItem(key) || "[]"); } catch (e) {}
+const guardar = () => { try { localStorage.setItem(key, JSON.stringify(abiertas)); } catch (e) {} };
+
+$("para").textContent = CONFIG.para;
+$("draft").hidden = !preview;
+
+// orden revuelto, como un calendario de verdad
+const orden = DIAS.map((_, i) => i).sort((a, b) => ((a * 7 + 3) % DIAS.length) - ((b * 7 + 3) % DIAS.length));
+
+function pintar() {
+  $("grid").innerHTML = orden.map(i => {
+    const f = dayOf(i), lista = f <= hoy || preview, abierta = abiertas.includes(i);
+    const cls = ["box", "c" + (i % 3), lista ? "" : "locked", abierta ? "open" : "", +f === +hoy ? "today" : ""].join(" ");
+    const etiqueta = abierta ? "Casilla del " + f.getDate() + ", ya abierta" : lista ? "Abrir la casilla del " + f.getDate() : "Casilla del " + f.getDate() + ", todavía cerrada";
+    return `<button class="${cls}" data-i="${i}" type="button" aria-label="${esc(etiqueta)}"><span class="num">${f.getDate()}</span><span class="mes">${f.getDate()} ${MESES[f.getMonth()]}</span></button>`;
+  }).join("");
+  const ultimo = dayOf(DIAS.length - 1);
+  const falta = Math.round((ultimo - hoy) / 864e5);
+  $("count").innerHTML = falta > 0
+    ? `<b>${falta}</b><span>${falta === 1 ? "día" : "días"} para la última casilla</span><span>${abiertas.length} de ${DIAS.length} abiertas</span>`
+    : `<b>${abiertas.length}/${DIAS.length}</b><span>casillas abiertas</span>`;
+  const primero = dayOf(0);
+  $("note").textContent = hoy < primero ? "La primera casilla se abre el " + primero.getDate() + " de " + MESES[primero.getMonth()] + "." : "Puedes volver a abrir las casillas que ya abriste.";
+}
+
+function foto(img, n, k) {
+  const ext = [".jpg", ".jpeg", ".png", ".JPG", ".JPEG", ".PNG"];
+  if (k >= ext.length) {
+    const p = img.parentNode;
+    if (preview) p.textContent = "Falta fotos/adviento-" + n + ".jpg"; else p.remove();
+    return;
+  }
+  img.onerror = () => foto(img, n, k + 1);
+  img.src = "fotos/adviento-" + n + ext[k];
+}
+
+function abrir(i) {
+  const dia = DIAS[i], f = dayOf(i), n = i + 1;
+  $("dtag").textContent = "Día " + n + " · " + f.getDate() + " " + MESES[f.getMonth()];
+  $("dt").textContent = dia.titulo;
+  $("dbody").innerHTML = `<div class="pic"><img id="pimg" alt="Foto del día ${n}"></div>`
+    + `<p>${esc(dia.texto)}</p>`
+    + (CONFIG.firma ? `<p class="firma">${esc(CONFIG.firma)}</p>` : "")
+    + `<div class="song" id="song"><span class="sl">Canción del día</span><audio id="aud" controls preload="metadata" src="canciones/cancion-${n}.mp3"></audio></div>`;
+  foto($("pimg"), n, 0);
+  $("aud").onerror = () => { const s = $("song"); if (!s) return; if (preview) s.lastChild.replaceWith(Object.assign(document.createElement("span"), {className: "sn", textContent: "Falta canciones/cancion-" + n + ".mp3"})); else s.remove(); };
+  if (!abiertas.includes(i)) { abiertas.push(i); guardar(); pintar(); }
+  $("dlg").showModal();
+  $("dlg").scrollTop = 0;
+}
+
+$("grid").addEventListener("click", e => {
+  const b = e.target.closest(".box"); if (!b) return;
+  const i = +b.dataset.i, f = dayOf(i);
+  if (f > hoy && !preview) {
+    $("wtext").textContent = "Esta casilla se abre el " + f.getDate() + " de " + MESES[f.getMonth()] + ". Vuelve ese día.";
+    $("wait").showModal(); return;
+  }
+  abrir(i);
+});
+$("dclose").onclick = () => $("dlg").close();
+$("dlg").addEventListener("close", () => { const a = $("aud"); if (a) a.pause(); });
+$("wclose").onclick = () => $("wait").close();
+for (const dl of [$("dlg"), $("wait")]) dl.addEventListener("click", e => { if (e.target === dl) dl.close(); });
+
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  $("snow").innerHTML = Array.from({length: 40}, (_, k) =>
+    `<i style="left:${(k * 37) % 100}%;animation-duration:${6 + (k % 7)}s;animation-delay:-${(k * 1.3) % 9}s;transform:scale(${0.4 + (k % 4) * 0.2})"></i>`).join("");
+}
+pintar();
+}
+</script>
+</body>
+</html>
