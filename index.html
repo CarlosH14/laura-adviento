@@ -6,20 +6,28 @@
 <title>De Navidad a Año Nuevo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Imperial+Script&family=Figtree:wght@400;600;800;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#0d3528;--deep:#06190f;--ink:#fbf7ef;--soft:#cfe3d8;--red:#d0213a;--red2:#8f1124;--cream:#f4efe4;--pine:#1f6b4c;--pine2:#134a34;--gold:#f2c14e}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:radial-gradient(120% 60% at 50% 0%,#14513b 0%,var(--bg) 45%,#082a1f 100%) fixed;color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+body{background:radial-gradient(120% 60% at 50% 0%,#14513b 0%,var(--bg) 45%,#082a1f 100%) fixed;color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
 
 /* ---------- cabecera ---------- */
 header{position:relative;background:linear-gradient(180deg,var(--deep) 0%,#0b2e22 70%,transparent 100%);overflow:hidden;padding:clamp(28px,5vw,56px) max(5vw,16px,env(safe-area-inset-left)) 0}
-h1{font:400 clamp(36px,8vw,56px)/1.05 "Young Serif",Georgia,serif;margin:0 0 10px;color:#fff;animation:up .9s cubic-bezier(.2,.8,.2,1) both}
+h1{font:400 clamp(44px,10vw,78px)/1.15 "Pinyon Script",cursive;margin:0 0 10px;color:#fff;animation:up .9s cubic-bezier(.2,.8,.2,1) both}
 .sub{margin:0;color:var(--soft);font-size:17px;max-width:36em;animation:up .9s .15s cubic-bezier(.2,.8,.2,1) both}
 .para{font-weight:900;color:var(--gold)}
+.h1e{font:400 .45em/1 Figtree,system-ui,sans-serif;margin-left:.3em;vertical-align:.35em;white-space:nowrap}
 @keyframes up{from{opacity:0;transform:translateY(18px)}}
-.scene{display:block;width:100%;height:auto;margin-top:14px}
+.scene{display:block;width:calc(100% + 2*max(5vw,16px));max-width:none;margin:6px 0 0 calc(-1*max(5vw,16px));height:auto;min-height:170px}
+.twk{transform-box:fill-box;transform-origin:center;animation:twk 2.8s ease-in-out infinite}
+@keyframes twk{50%{transform:scale(.35) rotate(45deg);opacity:.4}}
+.shoot{animation:shoot 9s ease-in infinite;opacity:0}
+@keyframes shoot{0%{transform:translate(0,0);opacity:0}2%{opacity:1}9%{transform:translate(-360px,136px);opacity:0}100%{transform:translate(-360px,136px);opacity:0}}
+.bulbs circle{animation:bul 1.6s ease-in-out infinite}
+.bulbs circle:nth-child(odd){animation-delay:-.8s}
+@keyframes bul{50%{opacity:.3}}
 .star{animation:tw 3s ease-in-out infinite}
 @keyframes tw{50%{opacity:.25}}
 .smoke{animation:smoke 4s ease-out infinite;transform-origin:center}
@@ -28,19 +36,20 @@ h1{font:400 clamp(36px,8vw,56px)/1.05 "Young Serif",Georgia,serif;margin:0 0 10p
 @keyframes glow{50%{fill:#ffd977}}
 .snow{position:fixed;inset:0;pointer-events:none;z-index:0}
 .snow i{position:absolute;top:-12px;border-radius:50%;background:#fff;animation:fall linear infinite}
+.snow i.e{background:none;border-radius:0;width:auto!important;height:auto!important;line-height:1;top:-28px}
 @keyframes fall{to{transform:translate3d(var(--x),105vh,0)}}
 
 /* ---------- contador general ---------- */
 main{position:relative;z-index:1;padding:10px max(5vw,16px) 56px;max-width:1100px;margin:0 auto}
 .count{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 22px}
 .chip{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:10px 14px;display:flex;flex-direction:column}
-.chip b{font:400 30px/1 "Young Serif",Georgia,serif;color:#fff;font-variant-numeric:tabular-nums}
+.chip b{font:800 28px/1 Figtree,system-ui,sans-serif;color:#fff;font-variant-numeric:tabular-nums}
 .chip span{font-size:13px;color:var(--soft)}
 .bar{height:8px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden;margin:-8px 0 24px}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#ffe39a);border-radius:9px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
 
 /* ---------- regalos ---------- */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,150px),1fr));gap:26px 16px;padding-top:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,150px),1fr));gap:40px 16px;padding-top:14px}
 .gift{position:relative;border:0;background:none;padding:0;cursor:pointer;font:inherit;color:inherit;aspect-ratio:1/1.12;display:block;width:100%;-webkit-tap-highlight-color:transparent;transform-origin:50% 90%}
 .gift:focus-visible{outline:3px solid var(--gold);outline-offset:6px;border-radius:12px}
 .body{position:absolute;left:6%;right:6%;top:24%;bottom:0;border-radius:6px 6px 12px 12px;background:var(--c);box-shadow:inset 0 -14px 0 rgba(0,0,0,.14),0 10px 18px rgba(0,0,0,.35);overflow:hidden}
@@ -51,7 +60,7 @@ main{position:relative;z-index:1;padding:10px max(5vw,16px) 56px;max-width:1100p
 .bow::before,.bow::after{content:"";position:absolute;bottom:0;width:50%;height:100%;border:7px solid var(--rb);border-radius:60% 60% 20% 60%;}
 .bow::before{left:2%;transform:rotate(-18deg);border-radius:60% 20% 60% 60%}
 .bow::after{right:2%;transform:rotate(18deg);border-radius:20% 60% 60% 60%}
-.tag{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);z-index:1;background:#fffdf7;color:#0d3528;border-radius:10px;padding:4px 12px 2px;font:400 clamp(26px,6vw,36px)/1 "Young Serif",Georgia,serif;box-shadow:0 3px 0 rgba(0,0,0,.15);min-width:2.2em;text-align:center}
+.tag{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);z-index:1;background:#fffdf7;color:#0d3528;border-radius:10px;padding:4px 12px 2px;font:800 clamp(22px,5vw,30px)/1 Figtree,system-ui,sans-serif;box-shadow:0 3px 0 rgba(0,0,0,.15);min-width:2.2em;text-align:center}
 .cd{position:absolute;left:0;right:0;bottom:-24px;text-align:center;font-size:13px;font-weight:800;color:var(--soft);font-variant-numeric:tabular-nums;white-space:nowrap}
 .g0{--c:var(--red);--rb:#f6d36b}.g1{--c:var(--cream);--rb:var(--red)}.g2{--c:var(--pine);--rb:#f4efe4}.g3{--c:#c2416a;--rb:#fff}
 
@@ -72,8 +81,8 @@ main{position:relative;z-index:1;padding:10px max(5vw,16px) 56px;max-width:1100p
 .gift.open .lid{transform:translateY(-70%) rotate(-24deg) translateX(-18%);opacity:0}
 .gift.open .body{background:#0a2a1f center/cover no-repeat;background-image:var(--img);box-shadow:inset 0 0 0 2px var(--gold),0 10px 18px rgba(0,0,0,.35)}
 .gift.open .body::before{display:none}
-.gift.open .tag{background:var(--gold);color:#2a1c00}
-.gift.open .cd{color:var(--gold)}
+.gift.open .tag{top:auto;bottom:-34px;transform:translateX(-50%);background:var(--gold);color:#2a1c00;font-size:20px;padding:4px 12px 3px;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.gift.open .cd{display:none}
 .gift.opening .lid{transform:translateY(-140%) rotate(-30deg);opacity:0}
 .gift.opening{animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
 @keyframes pop{40%{transform:scale(1.12)}}
@@ -87,6 +96,7 @@ main{position:relative;z-index:1;padding:10px max(5vw,16px) 56px;max-width:1100p
 /* ---------- confeti ---------- */
 .boom{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;z-index:50}
 .boom i{position:absolute;width:9px;height:14px;border-radius:2px;background:var(--k);animation:burst 1.1s cubic-bezier(.1,.7,.3,1) forwards}
+.boom i.h{background:none;width:auto;height:auto;font-size:20px;line-height:1}
 @keyframes burst{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
 
 /* ---------- ventanas ---------- */
@@ -97,22 +107,29 @@ dialog::backdrop{background:rgba(3,14,10,.75);backdrop-filter:blur(3px)}
 .card{padding:24px 22px 20px}
 .card>*{animation:up .6s cubic-bezier(.2,.8,.2,1) both}
 .card>:nth-child(2){animation-delay:.08s}.card>:nth-child(3){animation-delay:.16s}.card>:nth-child(4){animation-delay:.24s}
+/* luces navideñas de las tarjetas */
+.lights{position:relative;height:34px;margin:-14px -8px 2px;pointer-events:none}
+.lights svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.bulb{position:absolute;top:16px;width:11px;height:16px;margin-left:-5.5px;border-radius:50% 50% 50% 50%/42% 42% 58% 58%;background:var(--b);box-shadow:0 0 8px 2px var(--b),0 0 18px 5px color-mix(in srgb,var(--b) 45%,transparent);animation:blink var(--t) ease-in-out infinite;animation-delay:var(--dl)}
+.bulb::before{content:"";position:absolute;left:2.5px;top:-4px;width:6px;height:5px;border-radius:2px;background:#2c3a33}
+.bulb::after{content:"";position:absolute;left:3px;top:3px;width:3px;height:5px;border-radius:50%;background:rgba(255,255,255,.7)}
+@keyframes blink{0%,40%{filter:none}50%,90%{filter:brightness(.4) saturate(.6);box-shadow:none}100%{filter:none}}
 .dtag{display:inline-block;background:var(--red);color:#fff;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:800}
-.card h2{font:400 30px/1.1 "Young Serif",Georgia,serif;margin:12px 0 10px;color:#0d3528}
+.card h2{font:400 42px/1.2 "Pinyon Script",cursive;margin:10px 0 8px;color:#0d3528}
 .card p{margin:0 0 12px;font-size:17px}
 .pic{aspect-ratio:4/3;border-radius:14px;background:#dfe9e2;display:flex;align-items:center;justify-content:center;color:#4d6b5c;font-size:14px;margin:0 0 14px;overflow:hidden}
 .pic img{width:100%;height:100%;object-fit:cover;animation:zoom 6s ease-out both}
 @keyframes zoom{from{transform:scale(1.12)}}
-.firma{font:400 20px/1.2 "Young Serif",Georgia,serif;color:#a3162b;text-align:right}
+.card .firma{margin:0 0 12px;font:400 44px/1.1 "Imperial Script",cursive;color:#a3162b;text-align:right}
 .song{background:#e6efe9;border-radius:14px;padding:12px 14px;margin:0 0 14px}
 .sl{display:block;font-size:13px;font-weight:800;color:#4d6b5c;margin-bottom:6px}
 .sn{font-weight:800;color:#0d3528}
 .song audio{width:100%}
-.close{width:100%;min-height:48px;border:0;border-radius:14px;background:var(--red);color:#fff;font:800 16px Nunito,sans-serif;cursor:pointer;transition:transform .15s}
+.close{width:100%;min-height:48px;border:0;border-radius:14px;background:var(--red);color:#fff;font:800 16px Figtree,system-ui,sans-serif;cursor:pointer;transition:transform .15s}
 .close:active{transform:scale(.97)}
 .close:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .lock{width:64px;height:64px;margin:4px auto 6px;display:block;animation:nope .6s .2s linear both}
-.wbig{font:400 34px/1.1 "Young Serif",Georgia,serif;color:#0d3528;text-align:center;font-variant-numeric:tabular-nums;margin:6px 0 4px}
+.wbig{font:800 30px/1.1 Figtree,system-ui,sans-serif;color:#0d3528;text-align:center;font-variant-numeric:tabular-nums;margin:6px 0 4px}
 .wsmall{text-align:center;color:#4d6b5c;margin:0 0 16px}
 #wait .card h2{text-align:center}
 
@@ -126,26 +143,106 @@ dialog::backdrop{background:rgba(3,14,10,.75);backdrop-filter:blur(3px)}
 <div class="snow" id="snow" aria-hidden="true"></div>
 <div class="draft" id="draft" hidden>Vista previa: todas las casillas se pueden abrir.</div>
 <header>
-  <h1>De Navidad a Año Nuevo</h1>
-  <p class="sub"><span class="para" id="para">Para Laura</span>, un regalo cada día. Cada uno se abre cuando llega su fecha.</p>
-  <svg class="scene" viewBox="0 0 1200 230" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Paisaje nevado de noche con pinos y una casita iluminada">
-    <defs><linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d7e6ef"/></linearGradient></defs>
+  <h1>De Navidad a Año Nuevo<span class="h1e" aria-hidden="true">🎄❤️</span></h1>
+  <p class="sub"><span class="para" id="para">Para Laura, mi amor</span>, un regalo cada día. Cada uno se abre cuando llega su fecha.</p>
+  <svg class="scene" viewBox="0 0 1200 320" preserveAspectRatio="xMaxYMax slice" role="img" aria-label="Paisaje nevado de cuento, de noche, con luna, un castillo lejano, pinos, una cabaña iluminada y un muñeco de nieve">
+    <defs>
+      <radialGradient id="moonGlow"><stop offset="0" stop-color="#fff6d5" stop-opacity=".55"/><stop offset=".45" stop-color="#fff2c4" stop-opacity=".18"/><stop offset="1" stop-color="#fff2c4" stop-opacity="0"/></radialGradient>
+      <radialGradient id="spill"><stop offset="0" stop-color="#ffd36b" stop-opacity=".75"/><stop offset="1" stop-color="#ffd36b" stop-opacity="0"/></radialGradient>
+      <linearGradient id="hFar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fa3b8"/><stop offset="1" stop-color="#4f7890"/></linearGradient>
+      <linearGradient id="hMid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcebf3"/><stop offset="1" stop-color="#a9c8d8"/></linearGradient>
+      <linearGradient id="hFront" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d4e5ef"/></linearGradient>
+      <linearGradient id="tree" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a9c6c"/><stop offset="1" stop-color="#145238"/></linearGradient>
+      <linearGradient id="treeFar" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3d7a6a"/><stop offset="1" stop-color="#21493f"/></linearGradient>
+      <linearGradient id="shoot" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient>
+      <symbol id="pine" viewBox="0 0 60 100" overflow="visible">
+        <rect x="26" y="84" width="8" height="14" rx="2" fill="#5b3a24"/>
+        <path d="M30 38C22 54 11 70 3 86Q30 94 57 86C49 70 38 54 30 38Z" fill="var(--t,url(#tree))"/>
+        <path d="M3 86Q30 94 57 86Q51 79 45 84Q38 77 30 83Q22 77 15 84Q9 79 3 86Z" fill="#fff"/>
+        <path d="M30 20C23 34 15 48 9 62Q30 69 51 62C45 48 37 34 30 20Z" fill="var(--t,url(#tree))"/>
+        <path d="M9 62Q30 69 51 62Q46 56 41 60Q36 54 30 59Q24 54 19 60Q14 56 9 62Z" fill="#fff"/>
+        <path d="M30 3C25 15 19 29 14 40Q30 46 46 40C41 29 35 15 30 3Z" fill="var(--t,url(#tree))"/>
+        <path d="M30 3C27 9 24 15 22 19Q26 16 30 19Q34 16 38 19C36 15 33 9 30 3Z" fill="#fff"/>
+        <path d="M14 40Q30 46 46 40Q42 35 38 38Q34 33 30 37Q26 33 22 38Q18 35 14 40Z" fill="#fff"/>
+      </symbol>
+      <symbol id="spark" viewBox="-10 -10 20 20" overflow="visible"><path d="M0-10Q1.2-1.2 10 0Q1.2 1.2 0 10Q-1.2 1.2-10 0Q-1.2-1.2 0-10Z" fill="#fff8de"/></symbol>
+    </defs>
+    <circle cx="1010" cy="100" r="96" fill="url(#moonGlow)"/>
+    <circle cx="1010" cy="100" r="38" fill="#fff8e1"/>
+    <circle cx="998" cy="90" r="7" fill="#f4e9c6"/><circle cx="1024" cy="112" r="5" fill="#f4e9c6"/><circle cx="1018" cy="82" r="3.5" fill="#f4e9c6"/>
     <g fill="#fff8de">
-      <circle class="star" cx="120" cy="30" r="2.5"/><circle class="star" cx="300" cy="18" r="2" style="animation-delay:-1s"/>
-      <circle class="star" cx="470" cy="44" r="2.2" style="animation-delay:-2s"/><circle class="star" cx="760" cy="22" r="2.6" style="animation-delay:-.5s"/>
-      <circle class="star" cx="880" cy="56" r="1.8" style="animation-delay:-1.6s"/><circle class="star" cx="1150" cy="28" r="2.2" style="animation-delay:-2.4s"/>
+      <circle class="star" cx="90" cy="40" r="2"/><circle class="star" cx="240" cy="22" r="1.6" style="animation-delay:-1s"/>
+      <circle class="star" cx="410" cy="58" r="1.8" style="animation-delay:-2s"/><circle class="star" cx="560" cy="26" r="1.5" style="animation-delay:-.4s"/>
+      <circle class="star" cx="700" cy="60" r="2" style="animation-delay:-1.6s"/><circle class="star" cx="860" cy="30" r="1.6" style="animation-delay:-2.3s"/>
+      <circle class="star" cx="1150" cy="44" r="2" style="animation-delay:-.9s"/><circle class="star" cx="330" cy="96" r="1.4" style="animation-delay:-1.3s"/>
     </g>
-    <circle cx="1040" cy="56" r="30" fill="#fbf3d5"/><circle cx="1052" cy="50" r="28" fill="#08241a"/>
-    <g fill="#174d39"><path d="M60 180 L110 70 L160 180Z"/><path d="M180 185 L220 95 L260 185Z"/><path d="M880 185 L930 80 L980 185Z"/><path d="M990 188 L1030 105 L1070 188Z"/></g>
-    <g fill="#1f6b4c"><path d="M260 200 L320 60 L380 200Z"/><path d="M1080 200 L1130 90 L1180 200Z"/></g>
-    <g fill="#fff" opacity=".9"><path d="M298 110 L320 60 L342 110 Q320 100 298 110Z"/><path d="M1108 138 L1130 90 L1152 138 Q1130 128 1108 138Z"/></g>
-    <circle class="smoke" cx="668" cy="78" r="10" fill="#cfd8d4"/><circle class="smoke" cx="668" cy="78" r="8" fill="#cfd8d4" style="animation-delay:-2s"/>
-    <rect x="560" y="130" width="130" height="80" fill="#a3162b"/>
-    <path d="M545 134 L625 80 L705 134Z" fill="#fff"/>
-    <rect class="win" x="590" y="150" width="26" height="26" fill="#f2c14e"/>
-    <rect x="636" y="160" width="28" height="50" fill="#5a0d18"/>
-    <rect x="660" y="90" width="16" height="30" fill="#5a0d18"/>
-    <path d="M0 200 Q300 160 600 202 T1200 192 V230 H0Z" fill="url(#hill)"/>
+    <use class="twk" href="#spark" x="150" y="70" width="18" height="18"/>
+    <use class="twk" href="#spark" x="470" y="20" width="14" height="14" style="animation-delay:-1.2s"/>
+    <use class="twk" href="#spark" x="780" y="90" width="16" height="16" style="animation-delay:-2s"/>
+    <use class="twk" href="#spark" x="1110" y="120" width="12" height="12" style="animation-delay:-.6s"/>
+    <use class="twk" href="#spark" x="620" y="78" width="10" height="10" style="animation-delay:-1.7s"/>
+    <g class="shoot"><path d="M900 40L810 74" stroke="url(#shoot)" stroke-width="2.5" stroke-linecap="round"/><circle cx="900" cy="40" r="2.5" fill="#fff"/></g>
+    <path d="M0 200Q120 150 260 172T520 168T820 176T1200 160V320H0Z" fill="url(#hFar)" opacity=".9"/>
+    <g transform="translate(150 96)">
+      <rect x="20" y="40" width="70" height="48" fill="#5d8298"/>
+      <rect x="0" y="26" width="22" height="62" fill="#668ba1"/><path d="M-4 27L11-6L26 27Z" fill="#4a6c82"/>
+      <rect x="88" y="30" width="20" height="58" fill="#668ba1"/><path d="M84 31L98 2L112 31Z" fill="#4a6c82"/>
+      <rect x="44" y="12" width="24" height="40" fill="#6e93a8"/><path d="M40 13L56-26L72 13Z" fill="#4a6c82"/>
+      <path d="M56-26V-40" stroke="#4a6c82" stroke-width="2"/><path d="M56-40L68-35L56-30Z" fill="#d0213a"/>
+      <g class="win" fill="#ffd36b"><rect x="8" y="40" width="5" height="8" rx="2.5"/><rect x="95" y="44" width="5" height="8" rx="2.5"/><rect x="53" y="24" width="6" height="10" rx="3"/><rect x="34" y="56" width="5" height="8" rx="2.5"/><rect x="70" y="56" width="5" height="8" rx="2.5"/></g>
+      <path d="M48 88V72Q55 64 62 72V88Z" fill="#3e5d70"/>
+    </g>
+    <g style="--t:url(#treeFar)">
+      <use href="#pine" x="330" y="128" width="34" height="58"/><use href="#pine" x="356" y="140" width="28" height="48"/>
+      <use href="#pine" x="900" y="122" width="36" height="62"/><use href="#pine" x="930" y="136" width="28" height="48"/><use href="#pine" x="1060" y="118" width="38" height="64"/>
+    </g>
+    <path d="M0 236Q170 186 360 214T720 206T1200 200V320H0Z" fill="url(#hMid)"/>
+    <use href="#pine" x="40" y="128" width="62" height="104"/>
+    <use href="#pine" x="96" y="156" width="46" height="78"/>
+    <use href="#pine" x="230" y="150" width="52" height="88"/>
+    <use href="#pine" x="1100" y="120" width="66" height="112"/>
+    <use href="#pine" x="1050" y="156" width="46" height="78"/>
+    <ellipse cx="610" cy="262" rx="70" ry="16" fill="url(#spill)"/>
+    <ellipse cx="702" cy="262" rx="60" ry="14" fill="url(#spill)"/>
+    <circle class="smoke" cx="704" cy="98" r="10" fill="#dfe8ec"/><circle class="smoke" cx="704" cy="98" r="8" fill="#dfe8ec" style="animation-delay:-1.3s"/><circle class="smoke" cx="704" cy="98" r="9" fill="#dfe8ec" style="animation-delay:-2.6s"/>
+    <rect x="694" y="112" width="22" height="46" rx="3" fill="#9a5137"/>
+    <path d="M690 114Q705 102 720 114Q705 120 690 114Z" fill="#fff"/>
+    <path d="M582 178H724V254Q653 260 582 254Z" fill="#edcfa8"/>
+    <path d="M582 178H724V190H582Z" fill="#c99b72"/>
+    <path d="M594 196V250M712 196V250" stroke="#b07c55" stroke-width="5" stroke-linecap="round"/>
+    <path d="M564 186L653 116L742 186Z" fill="#b3283a" stroke="#b3283a" stroke-width="10" stroke-linejoin="round"/>
+    <path d="M552 190Q560 170 600 146Q653 100 706 146Q746 170 754 190Q744 200 730 190Q716 204 700 192Q684 204 668 194Q652 206 636 194Q620 204 604 192Q588 202 574 190Q562 200 552 190Z" fill="#fff"/>
+    <path d="M560 186Q600 160 653 120" stroke="#e3eef5" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <g class="bulbs">
+      <circle cx="570" cy="196" r="3.5" fill="#ff3b4f"/><circle cx="590" cy="200" r="3.5" fill="#ffd34d"/><circle cx="612" cy="202" r="3.5" fill="#33d17a"/><circle cx="634" cy="203" r="3.5" fill="#4aa8ff"/>
+      <circle cx="656" cy="204" r="3.5" fill="#ff7ac8"/><circle cx="678" cy="203" r="3.5" fill="#ff3b4f"/><circle cx="700" cy="201" r="3.5" fill="#ffd34d"/><circle cx="720" cy="198" r="3.5" fill="#33d17a"/><circle cx="738" cy="194" r="3.5" fill="#4aa8ff"/>
+    </g>
+    <path class="win" d="M598 248V222Q598 208 612 208Q626 208 626 222V248Z" fill="#ffd36b"/>
+    <path d="M612 208V248M598 230H626" stroke="#8a4b2e" stroke-width="3"/>
+    <path d="M594 250H630" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+    <path class="win" d="M684 248V222Q684 208 698 208Q712 208 712 222V248Z" fill="#ffd36b" style="animation-delay:-1.1s"/>
+    <path d="M698 208V248M684 230H712" stroke="#8a4b2e" stroke-width="3"/>
+    <path d="M680 250H716" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+    <path d="M638 256V222Q638 206 653 206Q668 206 668 222V256Z" fill="#7a3f26"/>
+    <circle cx="653" cy="222" r="8" fill="none" stroke="#2f8a5f" stroke-width="4"/><circle cx="653" cy="214" r="2.5" fill="#d0213a"/>
+    <circle cx="662" cy="240" r="2" fill="#ffd36b"/>
+    <g transform="translate(870 214)">
+      <ellipse cx="0" cy="46" rx="30" ry="6" fill="#b9d2e0" opacity=".7"/>
+      <circle cx="0" cy="26" r="24" fill="#fff"/><circle cx="0" cy="-6" r="17" fill="#fff"/><circle cx="0" cy="-32" r="13" fill="#fff"/>
+      <path d="M-24 30A24 24 0 0 0 20 38" fill="none" stroke="#d7e6ef" stroke-width="5"/>
+      <path d="M-12-22Q0-16 12-22L12-17Q0-11-12-17Z" fill="#d0213a"/><path d="M6-18L14 2L7 3L2-16Z" fill="#d0213a"/>
+      <circle cx="-4.5" cy="-35" r="1.8" fill="#2a2a2a"/><circle cx="4.5" cy="-35" r="1.8" fill="#2a2a2a"/>
+      <path d="M0-31L14-28L0-28Z" fill="#f08a24"/>
+      <path d="M-5-26Q0-23 5-26" stroke="#2a2a2a" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      <rect x="-12" y="-52" width="24" height="16" rx="2" fill="#26323a"/><rect x="-17" y="-38" width="34" height="4" rx="2" fill="#26323a"/><rect x="-12" y="-43" width="24" height="4" fill="#d0213a"/>
+      <circle cx="0" cy="-4" r="2" fill="#2a2a2a"/><circle cx="0" cy="6" r="2" fill="#2a2a2a"/>
+      <path d="M-16-8L-38-24M-30-19L-36-12M16-8L38-22M30-17L37-12" stroke="#6b4428" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+    <path d="M0 262Q260 228 540 256T1200 248V320H0Z" fill="url(#hFront)"/>
+    <path d="M640 258Q600 280 640 296T600 320H690Q650 300 690 284T668 258Z" fill="#e2edf4"/>
+    <use href="#pine" x="-10" y="196" width="70" height="116"/>
+    <use href="#pine" x="1140" y="200" width="68" height="112"/>
+    <g fill="#fff"><circle cx="330" cy="282" r="2"/><circle cx="470" cy="300" r="1.6"/><circle cx="820" cy="292" r="2"/><circle cx="980" cy="304" r="1.6"/></g>
   </svg>
 </header>
 <main>
@@ -166,7 +263,7 @@ dialog::backdrop{background:rgba(3,14,10,.75);backdrop-filter:blur(3px)}
 <dialog id="wait" aria-labelledby="wt">
   <div class="card">
     <svg class="lock" viewBox="0 0 64 64" aria-hidden="true"><path d="M20 28v-8a12 12 0 0 1 24 0v8" fill="none" stroke="#8a8a8a" stroke-width="6" stroke-linecap="round"/><rect x="12" y="28" width="40" height="30" rx="7" fill="#d0213a"/><circle cx="32" cy="42" r="4.5" fill="#fbf7ef"/></svg>
-    <h2 id="wt">Todavía no</h2>
+    <h2 id="wt">Todavía no 🤫</h2>
     <p class="wbig" id="wcd"></p>
     <p class="wsmall" id="wtext"></p>
     <button class="close" id="wclose" type="button">Entendido</button>
@@ -181,25 +278,27 @@ const CONFIG = {
   inicio: "2026-12-18",       // primer día que se abre (año-mes-día)
   borrador: false             // true: todas las casillas se pueden abrir (para revisar)
 };
-// Archivos: fotos/adviento-1.jpg ... fotos/adviento-15.jpg y canciones/cancion-1.mp3 ... canciones/cancion-15.mp3
+// Archivos: fotos/adviento-1.jpg ... fotos/adviento-15.jpg y canciones/cancion-1.mp3 ... canciones/cancion-15.mp3 (también sirve .m4a)
 // Un día por fecha, en orden desde "inicio" (18 dic a 1 ene).
 const DIAS = [
-  {titulo:"Empieza la cuenta", texto:"Laura, desde hoy hasta Año Nuevo vas a tener una casilla por día. Cada una trae una foto nuestra, una canción y algo que quiero decirte. Solo una por día, nada de hacer trampa."},
-  {titulo:"Este año", texto:"Este año empezó contigo y se nota en todo. Hay días en que ya no recuerdo cómo eran las cosas antes de ti, y la verdad no me hace falta recordarlo."},
-  {titulo:"Lo que me gusta de ti", texto:"Me gusta cómo te ríes, cómo te emocionas con los planes pequeños y cómo haces que un día normal se sienta especial. Podría seguir, pero todavía me quedan casillas."},
-  {titulo:"Nuestros planes", texto:"Desde el mapa de restaurantes hasta los planes que todavía no hemos hecho, me encanta tener con quién inventarme cosas. Tú eres mi mejor plan."},
-  {titulo:"Un vale para ti", texto:"Hoy te regalo un vale por un desayuno hecho por mí, el día que tú quieras. Sin quejas y con todo lo que te guste."},
-  {titulo:"Gracias", texto:"Gracias por tu paciencia, por escucharme cuando hablo de código más de la cuenta y por estar en los días buenos y en los no tan buenos."},
-  {titulo:"Feliz Nochebuena", texto:"Nuestra primera Nochebuena juntos. Donde sea que la pasemos, quiero que sepas que eres de lo mejor que me trajo este año."},
-  {titulo:"Feliz Navidad", texto:"Feliz Navidad, mi amor. Mi regalo favorito de este año no cabe debajo del árbol, porque eres tú."},
-  {titulo:"Sin fecha especial", texto:"Ya pasó la Navidad, pero las casillas siguen. Hoy solo quiero recordarte que te quiero, sin ninguna fecha especial de por medio."},
-  {titulo:"Un reto", texto:"Escribe tres cosas que quieres que hagamos juntos en 2027. Yo ya tengo las mías, y las comparamos la próxima vez que nos veamos."},
-  {titulo:"Algo que admiro", texto:"Admiro cómo sales adelante con todo lo que te propones. Me inspiras más de lo que te imaginas."},
-  {titulo:"Un plan sorpresa", texto:"Vale por un plan sorpresa: un día de estos te recojo y no te digo a dónde vamos. Solo tienes que decir que sí."},
-  {titulo:"Casi termina el año", texto:"Si tuviera que escoger un solo momento de este año, no podría. Por eso puse quince fotos, y aun así me quedaron muchas por fuera."},
-  {titulo:"Último día del año", texto:"Se termina el año en que empezamos. Gracias por cada día de 2026. Esta noche, cuando suenen las doce, voy a estar pensando en ti."},
-  {titulo:"Feliz Año Nuevo", texto:"Empieza 2027, y en 17 días cumplimos un año juntos. Este calendario se acaba hoy, pero lo nuestro apenas está empezando. Te quiero."}
+  {titulo:"Feliz Mesversario", texto:"Amore mio, desde hoy hasta Año Nuevo vas a tener una tarjetita por día. Cada una trae una foto nuestra, una canción (quita el silencio de tu cel) y algo que quiero decirte. Espero que te guste. Quise que la cuenta empezara hoy que es nuestro mesversario, para decirte lo feliz que me has hecho durante estos 11 meses, lo agradecido que estoy contigo por el amor que me has dado y por todo lo que compartimos, y lo emocionado que estoy por todos los meses que vienen. Feliz Mesversario mi vida, mi mundo, Te Amo"}, //Mi mundo tu
+  {titulo:"Este año", texto:"Este año empezó contigo y se nota en todo. Hay días en que ya no recuerdo cómo eran las cosas antes de ti, todos los lugares que hemos visitado, los momentos que hemos compartido y lo feliz que me haces, son cosas que siempre van a estar en mi corazón, espero que sigamos coleccionando momentos juntos por siempre, porque hay amores que duran toda la vida, como el nuestro. Te amo."}, // Hay amores
+  {titulo:"Lo que me gusta de ti", texto:"Me gusta todo de ti, tu mirada, tu risa, tu forma de ver la vida y cómo haces que cada momento a tu lado sea especial, único y lleno de amor. Eres mi persona favorita. Cada dia me enamoro más de ti, me gustas tal y como eres. Te amo."}, // Me gustas
+  {titulo:"Nuestros planes", texto:"Hemos hecho muchos planes, hemos soñado con otros y todavía nos quedan muchos por delante, me encanta tener con quién inventarme cosas. Eres la mejor compañía y la persona con la que quiero seguir soñando. Tú eres mi mejor plan. Mi proyecto de vida. Quiero seguir construyendo nuestro futuro juntos y truinfar contigo. Te amo."}, // Triunfamos
+  {titulo:"Siempre a tu lado", texto:"Quiero que sepas que siempre estaré a tu lado, en los días buenos y en los no tan buenos. Siempre puedes contar conmigo. Eres mi compañera de vida y mi amor eterno. Y si algun dia me necesitas, allí estaré. Porque si hay un hombre que quiera estar contigo siempre, ese tipo soy yo. Te amo."}, // Ese tipo soy yo
+  {titulo:"Gracias por ser tú", texto:"Gracias por tu paciencia, por escucharme, por apoyarme, por cuidarme, por hacerme reír, por tu amor incondicional y por estar en los días buenos y en los no tan buenos. Contigo he llegado a la cima del cielo. Te amo."}, // la cima del cielo
+  {titulo:"Feliz Nochebuena", texto:"Nuestra primera Nochebuena juntos, no podemos estar fisicamente pero si estaremos juntos en espíritu. Donde sea que estemos cada uno de nostros, quiero que sepas que eres de lo mejor que me trajo este año. Y que amores como el nuestro son los que hacen que la vida sea maravillosa. Te amo"}, //Amores como el nuestro
+  {titulo:"Feliz Navidad", texto:"Feliz Navidad, mi amor. Mi regalo favorito de este año no cabe debajo del árbol, porque eres tú, y eres todo lo que quiero. Te amo"}, // All i want for christmas is you
+  {titulo:"Feliz dia despues de Navidad", texto:"Ya pasó la Navidad, Y aunque no pude abrazarte en navidad a media noche, te mande un abrazo telepático y espero que hayas sentido el calor de mis brazos. No importa la distancia, siempre te llevo en mi corazón. Y aunque no te pude ver todo el tiempo, cerraba mis ojos y no podia apartar mi mirada de ti. Te amo."}, // Cant take my eyes off you
+  {titulo:"Fotos", texto:"Amo todas las fotos que tenemos juntos, cada recuerdo que hemos capturado y cada momento que hemos compartido. Amo tambien tomarte fotos en cualquier momento, porque cada foto tuya es un tesoro, hermosa y única. Y me hace recordar que te quiero, te quiero a morir. Te amo."}, // La quiero a morir
+  {titulo:"Algo que admiro", texto:"Admiro cómo sales adelante con todo lo que te propones. Me inspiras más de lo que te imaginas. Siempre quiero acompañarte en cada paso de tu camino y apoyarte en todo lo que hagas. Te voy a querer por siempre, mi amor. Te amo."}, // Quiereme siempre
+  {titulo:"Paseos", texto:"Hemos visitado tantos lugares juntos, cada paseo ha sido una aventura y un recuerdo inolvidable. Me encanta explorar el mundo contigo y descubrir nuevos rincones a tu lado. Es dificil escoger un favorito, porque todos son especiales contigo. Y proximamente iremos a nuestra isla para dos. Te amo."}, // Isla para dos
+  {titulo:"Casi termina el año", texto:"Si tuviera que escoger un solo momento de este año, no podría. Por eso puse quince fotos, y aun así me quedaron muchas por fuera. Cada uno de esos momentos tiene algo de ti, y eso los hace inolvidables. Vivo en el limbo entre todos esos recuerdos y la emoción de lo que nos queda por vivir. Te amo."}, //Vivo en el limbo
+  {titulo:"Último día del año", texto:"Se termina el año en que empezamos. Gracias por cada día de 2026. Esta noche, cuando suenen las doce, voy a estar pensando en ti, no lo dudes. Aun recuerdo cuando te pedi que fueras mi novia, no sabia todo lo bonito que ser mi vida despues de eso, definitivamente fue mi mejor decision este año, pedirte ser mas que tu amigo. Te amo"}, // mas que tu amigo
+  {titulo:"Feliz Año Nuevo", texto:"Empieza 2027, y en 17 días cumplimos un año juntos. Este calendario se acaba hoy, pero lo nuestro apenas está empezando. Tu y yo siempre seremos la pareja ideal. Te amo."} // La pareja Ideal
 ];
+// Un emoji por día, en el mismo orden (aparece junto al título de la tarjeta)
+const EMOJIS = ["🎄","✨","😍","🗺️","🥞","💝","🌟","🎅","❤️","📝","🥰","🎁","📸","🥂","🎆"];
 // ================================
 
 const MESES = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
@@ -288,7 +387,8 @@ function confeti(el) {
   const col = ["#f2c14e", "#d0213a", "#ffffff", "#2f9a6c", "#ff8fb1"];
   b.innerHTML = Array.from({length: 36}, (_, k) => {
     const a = (k / 36) * Math.PI * 2, v = 70 + (k * 53) % 110;
-    return `<i style="--k:${col[k % 5]};--x:${Math.cos(a) * v}px;--y:${Math.sin(a) * v - 60}px;--r:${(k * 97) % 720 - 360}deg"></i>`;
+    const h = k % 5 === 0;
+    return `<i${h ? ' class="h"' : ""} style="--k:${col[k % 5]};--x:${Math.cos(a) * v}px;--y:${Math.sin(a) * v - 60}px;--r:${(k * 97) % 720 - 360}deg">${h ? (k % 10 ? "💖" : "❤️") : ""}</i>`;
   }).join("");
   setTimeout(() => { b.innerHTML = ""; }, 1200);
 }
@@ -304,20 +404,37 @@ function foto(img, n, k) {
   img.src = "fotos/adviento-" + n + ext[k];
 }
 
+// La canción se prepara y empieza en el mismo toque que abre el regalo:
+// así el celular (sobre todo el iPhone) deja que suene sola.
+let audio = null;
+function faltaCancion(n) {
+  const s = $("song"); if (!s) return;
+  if (preview) s.appendChild(Object.assign(document.createElement("span"), {className: "sn", textContent: "Falta canciones/cancion-" + n + ".mp3 o .m4a"}));
+  else s.remove();
+}
+function sonar(i) {
+  const n = i + 1;
+  if (audio) { audio.pause(); audio.remove(); }
+  audio = document.createElement("audio");
+  audio.id = "aud"; audio.controls = true; audio.preload = "auto"; audio.dataset.n = n;
+  for (const ext of [".mp3", ".m4a", ".MP3", ".M4A"]) audio.appendChild(Object.assign(document.createElement("source"), {src: "canciones/cancion-" + n + ext}));
+  const a = audio;
+  a.lastChild.addEventListener("error", () => { a.dataset.falta = "1"; a.remove(); if (audio === a && $("dlg").open) faltaCancion(n); });
+  const p = a.play(); if (p) p.catch(() => {});
+}
+
 function mostrar(i) {
   const dia = DIAS[i], f = dayOf(i), n = i + 1;
   $("dtag").textContent = "Día " + n + " · " + f.getDate() + " " + MESES[f.getMonth()];
-  $("dt").textContent = dia.titulo;
+  $("dt").textContent = dia.titulo + (EMOJIS[i] ? " " + EMOJIS[i] : "");
   $("dbody").innerHTML = `<div class="pic"><img id="pimg" alt="Foto del día ${n}"></div>`
     + `<p>${esc(dia.texto)}</p>`
-    + (CONFIG.firma ? `<p class="firma">${esc(CONFIG.firma)}</p>` : "")
-    + `<div class="song" id="song"><span class="sl">Canción del día</span><audio id="aud" controls preload="metadata" src="canciones/cancion-${n}.mp3"></audio></div>`;
+    + (CONFIG.firma ? `<p class="firma">${esc(CONFIG.firma)} <span style="font:400 22px/1 sans-serif">❤️</span></p>` : "")
+    + `<div class="song" id="song"><span class="sl">Canción del día</span></div>`;
   foto($("pimg"), n, 0);
-  $("aud").onerror = () => {
-    const s = $("song"); if (!s) return;
-    if (preview) s.lastChild.replaceWith(Object.assign(document.createElement("span"), {className: "sn", textContent: "Falta canciones/cancion-" + n + ".mp3"}));
-    else s.remove();
-  };
+  if (audio && audio.dataset.n == n) {
+    if (audio.dataset.falta) faltaCancion(n); else $("song").appendChild(audio);
+  }
   $("dlg").showModal();
   $("dlg").scrollTop = 0;
 }
@@ -335,6 +452,7 @@ $("grid").addEventListener("click", e => {
     $("wait").showModal();
     return;
   }
+  sonar(i);
   if (abiertas.includes(i)) { mostrar(i); return; }
   g.classList.remove("ready"); g.classList.add("opening");
   confeti(g);
@@ -350,9 +468,21 @@ for (const dl of [$("dlg"), $("wait")]) dl.addEventListener("click", e => { if (
 if (!calma) {
   $("snow").innerHTML = Array.from({length: 45}, (_, k) => {
     const s = 3 + (k % 4) * 2;
+    if (k % 6 === 0) return `<i class="e" style="left:${(k * 37) % 100}%;font-size:${14 + (k % 3) * 4}px;opacity:.85;--x:${(k % 2 ? 1 : -1) * (20 + k % 40)}px;animation-duration:${10 + (k % 7) * 1.5}s;animation-delay:-${(k * 1.7) % 12}s">${["❄️","❤️","⭐","💕"][(k / 6) % 4]}</i>`;
     return `<i style="left:${(k * 37) % 100}%;width:${s}px;height:${s}px;opacity:${0.35 + (k % 5) * 0.12};--x:${(k % 2 ? 1 : -1) * (20 + k % 40)}px;animation-duration:${8 + (k % 7) * 1.5}s;animation-delay:-${(k * 1.7) % 12}s"></i>`;
   }).join("");
 }
+function luces(n) {
+  const col = ["#ff3b4f", "#ffd34d", "#33d17a", "#4aa8ff", "#ff7ac8"];
+  let d = "M0 6";
+  for (let k = 0; k < n; k++) d += ` Q${k * 10 + 5} 24 ${k * 10 + 10} 6`;
+  const w = document.createElement("div");
+  w.className = "lights"; w.setAttribute("aria-hidden", "true");
+  w.innerHTML = `<svg viewBox="0 0 ${n * 10} 34" preserveAspectRatio="none"><path d="${d}" fill="none" stroke="#2c3a33" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>`
+    + Array.from({length: n}, (_, k) => `<span class="bulb" style="left:${(k + .5) / n * 100}%;--b:${col[k % 5]};--t:${1.4 + (k % 3) * .35}s;--dl:-${(k % 2) * .7 + (k * .13) % .5}s"></span>`).join("");
+  return w;
+}
+for (const c of document.querySelectorAll("dialog .card")) c.prepend(luces(11));
 pintar();
 setTimeout(() => $("grid").classList.remove("intro"), 1800);
 }
