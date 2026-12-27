@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>De Navidad a Año Nuevo</title>
+<title>Calendario de Adviento de Amor</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Imperial+Script&family=Figtree:wght@400;600;800;900&display=swap" rel="stylesheet">
@@ -15,9 +15,13 @@ body{background:radial-gradient(120% 60% at 50% 0%,#14513b 0%,var(--bg) 45%,#082
 
 /* ---------- cabecera ---------- */
 header{position:relative;background:linear-gradient(180deg,var(--deep) 0%,#0b2e22 70%,transparent 100%);overflow:hidden;padding:clamp(28px,5vw,56px) max(5vw,16px,env(safe-area-inset-left)) 0}
-h1{font:400 clamp(44px,10vw,78px)/1.15 "Pinyon Script",cursive;margin:0 0 10px;color:#fff;animation:up .9s cubic-bezier(.2,.8,.2,1) both}
+h1{text-wrap:balance;font:400 clamp(44px,10vw,78px)/1.15 "Pinyon Script",cursive;margin:0 0 10px;color:#fff;animation:up .9s cubic-bezier(.2,.8,.2,1) both}
 .sub{margin:0;color:var(--soft);font-size:17px;max-width:36em;animation:up .9s .15s cubic-bezier(.2,.8,.2,1) both}
 .para{font-weight:900;color:var(--gold)}
+.sub.oye{margin-top:8px;color:#fff;font-weight:600}
+.musica{position:relative;z-index:1;margin-top:14px;min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.25);border-radius:999px;background:rgba(255,255,255,.08);color:var(--ink);font:600 15px Figtree,system-ui,sans-serif;cursor:pointer}
+.suena{display:inline-block;margin:14px 0 0 10px;font-size:14px;color:var(--soft)}
+.musica:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .h1e{font:400 .45em/1 Figtree,system-ui,sans-serif;margin-left:.3em;vertical-align:.35em;white-space:nowrap}
 @keyframes up{from{opacity:0;transform:translateY(18px)}}
 .scene{display:block;width:calc(100% + 2*max(5vw,16px));max-width:none;margin:6px 0 0 calc(-1*max(5vw,16px));height:auto;min-height:170px}
@@ -125,6 +129,8 @@ dialog::backdrop{background:rgba(3,14,10,.75);backdrop-filter:blur(3px)}
 .sl{display:block;font-size:13px;font-weight:800;color:#4d6b5c;margin-bottom:6px}
 .sn{font-weight:800;color:#0d3528}
 .song audio{width:100%}
+.tema{display:block;margin-bottom:10px;line-height:1.35}
+.tema small{display:block;font-size:14px;font-weight:600;color:#4d6b5c}
 .close{width:100%;min-height:48px;border:0;border-radius:14px;background:var(--red);color:#fff;font:800 16px Figtree,system-ui,sans-serif;cursor:pointer;transition:transform .15s}
 .close:active{transform:scale(.97)}
 .close:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
@@ -143,8 +149,11 @@ dialog::backdrop{background:rgba(3,14,10,.75);backdrop-filter:blur(3px)}
 <div class="snow" id="snow" aria-hidden="true"></div>
 <div class="draft" id="draft" hidden>Vista previa: todas las casillas se pueden abrir.</div>
 <header>
-  <h1>De Navidad a Año Nuevo<span class="h1e" aria-hidden="true">🎄❤️</span></h1>
+  <h1>Calendario de Adviento de Amor<span class="h1e" aria-hidden="true">🎄❤️</span></h1>
   <p class="sub"><span class="para" id="para">Para Laura, mi amor</span>, un regalo cada día. Cada uno se abre cuando llega su fecha.</p>
+  <p class="sub oye">Me gustaría que escucharas todas las canciones completas 🎶</p>
+  <button class="musica" id="musica" type="button">🎵 Poner música</button>
+  <span class="suena" id="suena"></span>
   <svg class="scene" viewBox="0 0 1200 320" preserveAspectRatio="xMaxYMax slice" role="img" aria-label="Paisaje nevado de cuento, de noche, con luna, un castillo lejano, pinos, una cabaña iluminada y un muñeco de nieve">
     <defs>
       <radialGradient id="moonGlow"><stop offset="0" stop-color="#fff6d5" stop-opacity=".55"/><stop offset=".45" stop-color="#fff2c4" stop-opacity=".18"/><stop offset="1" stop-color="#fff2c4" stop-opacity="0"/></radialGradient>
@@ -299,6 +308,25 @@ const DIAS = [
 ];
 // Un emoji por día, en el mismo orden (aparece junto al título de la tarjeta)
 const EMOJIS = ["🎄","✨","😍","🗺️","🥞","💝","🌟","🎅","❤️","📝","🥰","🎁","📸","🥂","🎆"];
+// Nombre y autor de cada canción, en el mismo orden (si el autor está vacío, solo sale el nombre)
+const CANCIONES = [
+  {nombre:"Mi mundo tú", autor:"Camilo Sesto"},
+  {nombre:"Hay amores", autor:"Shakira"},
+  {nombre:"Me gustas", autor:"Joan Sebastian"},
+  {nombre:"Triunfamos", autor:"Trío Martino"},
+  {nombre:"Ese tipo soy yo", autor:"Roberto Carlos"},
+  {nombre:"La cima del cielo", autor:"Ricardo Montaner"},
+  {nombre:"Amores como el nuestro", autor:"Jerry Rivera"},
+  {nombre:"All I Want for Christmas Is You", autor:"Mariah Carey"},
+  {nombre:"Can't Take My Eyes Off You", autor:"Frankie Valli"},
+  {nombre:"La quiero a morir", autor:"Dark Latin Groove"},
+  {nombre:"Quiéreme siempre", autor:"Orquesta Aragón"},
+  {nombre:"Isla para dos", autor:"Nano Cabrera"},
+  {nombre:"Vivo en el limbo", autor:"Kaleth Morales"},
+  {nombre:"Más que tu amigo", autor:"Marco Antonio Solís"},
+  {nombre:"La pareja ideal", autor:"Marisela"}
+];
+const CANCION_FONDO = {nombre:"Solo tú", autor:"Matia Bazar"};
 // ================================
 
 const MESES = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
@@ -412,8 +440,27 @@ function faltaCancion(n) {
   if (preview) s.appendChild(Object.assign(document.createElement("span"), {className: "sn", textContent: "Falta canciones/cancion-" + n + ".mp3 o .m4a"}));
   else s.remove();
 }
+// Música de fondo: en bucle mientras se está en el inicio; se calla al abrir una tarjeta.
+// Los navegadores no dejan sonar nada antes del primer toque, así que empieza con él.
+const fondo = new Audio("canciones/cancion-fondo.mp3");
+fondo.loop = true; fondo.volume = 0.4;
+let enTarjeta = false, sinMusica = false;
+function ambiente() {
+  if (enTarjeta || sinMusica || document.hidden) { fondo.pause(); return; }
+  if (fondo.paused) fondo.play().catch(() => {});
+}
+fondo.onplay = fondo.onpause = () => { $("musica").textContent = fondo.paused ? "🎵 Poner música" : "🔇 Quitar música"; };
+fondo.onerror = () => { $("musica").hidden = $("suena").hidden = true; };
+$("suena").textContent = CANCION_FONDO.nombre + " · " + CANCION_FONDO.autor;
+$("musica").onclick = () => { sinMusica = !fondo.paused; ambiente(); };
+document.addEventListener("click", ambiente);
+document.addEventListener("keyup", ambiente);
+document.addEventListener("visibilitychange", ambiente);
+ambiente();
+
 function sonar(i) {
   const n = i + 1;
+  enTarjeta = true; ambiente();
   if (audio) { audio.pause(); audio.remove(); }
   audio = document.createElement("audio");
   audio.id = "aud"; audio.controls = true; audio.preload = "auto"; audio.dataset.n = n;
@@ -423,6 +470,9 @@ function sonar(i) {
   const p = a.play(); if (p) p.catch(() => {});
 }
 
+function rotulo(c) {
+  return c && c.nombre ? `<span class="sn tema">🎵 ${esc(c.nombre)}${c.autor ? `<small>${esc(c.autor)}</small>` : ""}</span>` : "";
+}
 function mostrar(i) {
   const dia = DIAS[i], f = dayOf(i), n = i + 1;
   $("dtag").textContent = "Día " + n + " · " + f.getDate() + " " + MESES[f.getMonth()];
@@ -430,7 +480,7 @@ function mostrar(i) {
   $("dbody").innerHTML = `<div class="pic"><img id="pimg" alt="Foto del día ${n}"></div>`
     + `<p>${esc(dia.texto)}</p>`
     + (CONFIG.firma ? `<p class="firma">${esc(CONFIG.firma)} <span style="font:400 22px/1 sans-serif">❤️</span></p>` : "")
-    + `<div class="song" id="song"><span class="sl">Canción del día</span></div>`;
+    + `<div class="song" id="song"><span class="sl">Canción del día</span>${rotulo(CANCIONES[i])}</div>`;
   foto($("pimg"), n, 0);
   if (audio && audio.dataset.n == n) {
     if (audio.dataset.falta) faltaCancion(n); else $("song").appendChild(audio);
@@ -459,11 +509,14 @@ $("grid").addEventListener("click", e => {
   abiertas.push(i); guardar();
   setTimeout(() => { pintar(); mostrar(i); }, calma ? 0 : 650);
 });
-$("dclose").onclick = () => $("dlg").close();
+// Al cerrar se calla la canción del día y vuelve la de fondo, en el mismo toque.
+function alCerrar() { if (audio) audio.pause(); enTarjeta = false; ambiente(); }
+$("dclose").onclick = () => { $("dlg").close(); alCerrar(); };
 $("wclose").onclick = () => $("wait").close();
-$("dlg").addEventListener("close", () => { const a = $("aud"); if (a) a.pause(); });
+// Para la tecla Escape o el botón atrás; se ignora si ya se está abriendo otro regalo.
+$("dlg").addEventListener("close", () => { if (!$("dlg").open && !document.querySelector(".gift.opening")) alCerrar(); });
 $("wait").addEventListener("close", () => { esperando = -1; });
-for (const dl of [$("dlg"), $("wait")]) dl.addEventListener("click", e => { if (e.target === dl) dl.close(); });
+for (const dl of [$("dlg"), $("wait")]) dl.addEventListener("click", e => { if (e.target === dl) { dl.close(); if (dl === $("dlg")) alCerrar(); } });
 
 if (!calma) {
   $("snow").innerHTML = Array.from({length: 45}, (_, k) => {
